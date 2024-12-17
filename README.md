@@ -675,3 +675,17 @@ Dans **users-list.component.scss**, on ajoute le style pour centrer et redimensi
 
 Lorsqu'on lance notre frontend, nous obtenons ceci : 
 ![](/fr-administration-front/assets/Exercice1.png)
+
+
+## **Exercice 2 : page de login, et première communication avec le backend**
+
+### **Création d'un nouveau composant pour le login**
+```bash
+ng g component login 
+```
+
+### **Mise à jour des routes**
+Dans le fichier **app-routing.module.ts**, nous avons configuré les routes pour rediriger par défaut vers le **LoginComponent**.
+
+### **Création de la page de login**
+#### **Création des deux champs du login**
