@@ -85,7 +85,7 @@ Le serveur sera accessible par défaut à l'adresse  :
 
 
 On peut tester avec une requête HTTP GET :
-![Sur PostMan](/fr-administration/assets/TestLancementServeur.png)
+![Sur PostMan](/fr-administration-front/assets/TestLancementServeur.png)
 
 Tout fonctionne bien, on a un code 200 et une réponse : Hello World ! 
 
@@ -143,7 +143,7 @@ const users: User[] = [
 
 Nous avons relancé le backend et nous avons testé les endpoints avec Postman pour vérifier que l'on pouvait bien récupérer toutes les données utilisateurs.
 
-![](/fr-administration/assets/TestUserModel.png)
+![](/fr-administration-front/assets/TestUserModel.png)
 
 
 ### **CRUD**
@@ -177,7 +177,7 @@ Pour avoir moins de restrictions.
 
 
 Nous avons testé cette fonctionnalité :
-![](/fr-administration/assets/TestPOST.png)
+![](/fr-administration-front/assets/TestPOST.png)
 
 
 * **Récupération (Retrieve)**
@@ -186,7 +186,7 @@ Nous avons testé cette fonctionnalité :
 Endpoint : **GET /users/all** (Endpoint STATIQUE)
 
 --> Renvoie tous les utilisateurs sous forme de tableau : 
-![](/fr-administration/assets/TestGETALL.png)
+![](/fr-administration-front/assets/TestGETALL.png)
 
 
 2. Récupérer un utilisateur par ID
@@ -195,7 +195,7 @@ Endpoint : **GET /users/:id**  (Endpoint DYNAMIQUE)
 ! Il faut accéder  l'id via parametre.id !
 
 --> Renvoie l'utilisateur ayant l'ID fourni : 
-![](/fr-administration/assets/TestGETID.png)
+![](/fr-administration-front/assets/TestGETID.png)
 
 
 * **Mise à jour (Update)**
@@ -205,7 +205,7 @@ Les nouvelles données sont récupérées via @Body() et l'ID via @Param().
 
 Seuls les champs renseignés dans le body sont mis à jour. 
 
-![](/fr-administration/assets/TestPUT.png)
+![](/fr-administration-front/assets/TestPUT.png)
 
 
 
@@ -213,7 +213,7 @@ Seuls les champs renseignés dans le body sont mis à jour.
 Endpoint :  **DELETE /users/:id** pour supprimer un utilisateur via son ID.
 Pour supprimer un utilisateur, nous avons utilisé la méthode splice() sur notre tableau users.
 
-![](/fr-administration/assets/TestDELETE.png)
+![](/fr-administration-front/assets/TestDELETE.png)
 
 
 
@@ -222,7 +222,7 @@ Pour supprimer un utilisateur, nous avons utilisé la méthode splice() sur notr
 throw new HttpException(`User with ID ${parameter.id} not found`, HttpStatus.NOT_FOUND);
 ``` 
 
-![](/fr-administration/assets/Test404.png)
+![](/fr-administration-front/assets/Test404.png)
 
 
 ## **Modules et logique métier**
@@ -319,7 +319,7 @@ npm install --save @nestjs/swagger swagger-ui-express
 Nous avons aussi ajouté quelques lignes au fichier **main.ts**, comme demandé dans le TP. 
 
 En relançant notre backend, et en nous connectant à **http://localhost:3000/api/** , nous obtenons l'interface OpenAPI suivante : 
-![](/fr-administration/assets/Installation%20OpenAPI.jpeg)
+![](/fr-administration-front/assets/Installation%20OpenAPI.jpeg)
 
 ### **2. Configuration**
 
@@ -336,7 +336,7 @@ export class UsersController {
     ...
 ```
 Nous obtenons ce qui suit : 
-![](/fr-administration/assets/Configuration%20Swagger.jpeg)
+![](/fr-administration-front/assets/Configuration%20Swagger.jpeg)
 
 
 #### **b) Input**
@@ -379,28 +379,28 @@ public async create(@Body() input: UserInput): Promise<User> {
 
 Nous obtenons le résultat suivant : 
 - GET all Users :
-![](/fr-administration/assets/GET%20all%20User.jpeg)
+![](/fr-administration-front/assets/GET%20all%20User.jpeg)
 - GET User by id :
-![](/fr-administration/assets/GET%20User%20by%20id.jpeg)
+![](/fr-administration-front/assets/GET%20User%20by%20id.jpeg)
 - PUT : 
-![](/fr-administration/assets/PUT%20user.jpeg)
+![](/fr-administration-front/assets/PUT%20user.jpeg)
 - DELETE : 
-![](/fr-administration/assets/DELETE%20user.jpeg)
+![](/fr-administration-front/assets/DELETE%20user.jpeg)
 - POST : 
-![](/fr-administration/assets/Post%20User.jpeg)
+![](/fr-administration-front/assets/Post%20User.jpeg)
 
 
 On fait après la même chose pour Association : 
 - GET all Associations :
-![](/fr-administration/assets/GET%20all%20Associations.jpeg)
+![](/fr-administration-front/assets/GET%20all%20Associations.jpeg)
 - GET User by id :
-![](/fr-administration/assets/GET%20association%20by%20id.jpeg)
+![](/fr-administration-front/assets/GET%20association%20by%20id.jpeg)
 - PUT : 
-![](/fr-administration/assets/PUT%20Association.jpeg)
+![](/fr-administration-front/assets/PUT%20Association.jpeg)
 - DELETE : 
-![](/fr-administration/assets/DELETE%20association.jpeg)
+![](/fr-administration-front/assets/DELETE%20association.jpeg)
 - POST : 
-![](/fr-administration/assets/POST%20Association.jpeg)
+![](/fr-administration-front/assets/POST%20Association.jpeg)
 
 ## **Tester son backend NestJS**
 
@@ -505,11 +505,11 @@ Par exmeple: au niveau du **auth.service**, on injecte dans le constructeur : **
 Nous obtenons le résultat suivant : 
 - expected 201 with info of user with ID = 1
 
-![](/fr-administration/assets/testAuth1.png)
+![](/fr-administration-front/assets/testAuth1.png)
 
 - expecting 401 Unauthorized
 
-![](/fr-administration/assets/testAuth2.png)
+![](/fr-administration-front/assets/testAuth2.png)
 
 ### **JWT**
 Notre serveur est un serveur REST, et donc stateless. Nous utilisons donc un **Json Web Token (JWT)** pour be pas fournir les informations d'authentification à chaque fois. 
@@ -527,7 +527,7 @@ Nous avons également ajouté et configuré le **JwtModule** dans le module d'au
 
 Lorsqu'on re-teste avec la commande précédente, on reçoit bien le token : 
 
-![](/fr-administration/assets/testAuth3.png)
+![](/fr-administration-front/assets/testAuth3.png)
 
 
 ### **JWT Strategy**
@@ -546,11 +546,11 @@ Nous nous sommes penchées sur la première option, souhaitant maximiser notre s
 
 Pour tester, n'importe quelle méthode, la **get all users** par exemple, il faut se connecter (**login**) avant, de récupérer le token renvoyé que l'on vient inclure dans notre requête **get all users** : 
 
-![](/fr-administration/assets/testAuth4.png)
+![](/fr-administration-front/assets/testAuth4.png)
 
 Si on ne fait pas login avant, on a pas le droit d'exécuter aucune requête : 
 
-![](/fr-administration/assets/testAuth.png)
+![](/fr-administration-front/assets/testAuth.png)
 
 ### **Fonction de hashage**
 Nous allons intégrer maintenant le hachage de mot de passe à notre projet.
@@ -567,7 +567,7 @@ Dans **users.service.ts**, nous allons importer **bcrypt** et modifier la métho
 Dans **auth.service.ts**, nous allons maintenant importer **bcrypt** et  modifier la logique de connexion pour vérifier le mot de passe : nous allons comparer le mot de passe fourni par l'utilisateur avec le hash stocké grâce à la fonction **bcrypt.compare(password, hash)**, et on va renvoyer soit l’utilisateur soit "undefined". 
 
 Désormais, lorsqu'on crée un utilisateur, et qu'on lui attribue un message (en clair), il est enregistré avec un mot de passe hashé : 
-![](/fr-administration/assets/Hashage.png)
+![](/fr-administration-front/assets/Hashage.png)
 
 
 
@@ -578,7 +578,7 @@ npm install --save helmet
 ```
 
 Ainsi, lorsqu'on fait **curl -X http://localhost:3000 -v**, on obtient pleins d'informations sur notre backend : 
-![](/fr-administration/assets/helmet.png)
+![](/fr-administration-front/assets/helmet.png)
 
 Helmet supprime le header **X-Powered-By** , rendant notre application moins exposée et la protégeant des attaques comme e clickjacking, l'exécution de scripts malveillants (XSS), et bien plus encore.
 
@@ -689,3 +689,8 @@ Dans le fichier **app-routing.module.ts**, nous avons configuré les routes pour
 
 ### **Création de la page de login**
 #### **Création des deux champs du login**
+Nous avons ajouté les champs **username** et **password** avec un bouton dans **src/app/login/login.component.html**.
+
+#### **Logique derrière le click**
+Dans le fichier **login.component.html**, nous avons ajouté la directive **(click)** sur le bouton. 
+Cette directive va appeler la fonction **login()** du fichier **login.component.ts** quand l'utilisateur clique dessus.
