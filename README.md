@@ -697,7 +697,7 @@ Cette directive va appeler la fonction **login()** du fichier **login.component.
 
 Voici ce que contient la fonction **login()** :
 
-```bash
+```typescript
   login(): void {
     const username: string = (document.getElementById('username') as HTMLInputElement).value;
     const password: string = (document.getElementById('password') as HTMLInputElement).value;
@@ -705,3 +705,7 @@ Voici ce que contient la fonction **login()** :
     this.api.post({endpoint: '/auth/login', data: { username, password }}).then(response => console.log(response));
   }
 ```
+
+####**Récupération des données des champs**
+
+Afin de lire les données saisies par l'utilisateur, on a ajouté les lignes suivantes au fichier <login.component.ts/>
