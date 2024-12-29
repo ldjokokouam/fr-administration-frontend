@@ -694,3 +694,14 @@ Nous avons ajouté les champs **username** et **password** avec un bouton dans *
 #### **Logique derrière le click**
 Dans le fichier **login.component.html**, nous avons ajouté la directive **(click)** sur le bouton. 
 Cette directive va appeler la fonction **login()** du fichier **login.component.ts** quand l'utilisateur clique dessus.
+
+Voici ce que contient la fonction **login()** :
+
+```bash
+  login(): void {
+    const username: string = (document.getElementById('username') as HTMLInputElement).value;
+    const password: string = (document.getElementById('password') as HTMLInputElement).value;
+    console.log(username, password); 
+    this.api.post({endpoint: '/auth/login', data: { username, password }}).then(response => console.log(response));
+  }
+```
