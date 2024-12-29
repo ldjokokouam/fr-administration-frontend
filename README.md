@@ -701,11 +701,153 @@ Voici ce que contient la fonction **login()** :
   login(): void {
     const username: string = (document.getElementById('username') as HTMLInputElement).value;
     const password: string = (document.getElementById('password') as HTMLInputElement).value;
-    console.log(username, password); 
-    this.api.post({endpoint: '/auth/login', data: { username, password }}).then(response => console.log(response));
+    console.log(username, password);
   }
 ```
 
-####**Récupération des données des champs**
+#### **Récupération des données des champs**
 
-Afin de lire les données saisies par l'utilisateur, on a ajouté les lignes suivantes au fichier <login.component.ts/>
+Afin de lire les données saisies par l'utilisateur, on a ajouté les lignes suivantes au fichier `login.component.ts` :
+
+```bash
++   const username: string = (document.getElementById('username') as HTMLInputElement).value;
++   const password: string = (document.getElementById('password') as HTMLInputElement).value;
++   console.log(username, password);
+```
+
+#### **Mise en place de la communication avec le backend**
+
+Pour mettre en place la communication avec le backend, nous avons lancé la commande suivante dans le terminal :
+
+```bash
+node dist/main.js
+```
+
+Puis nous avons ajouté 
+
+```bash
++ import { HttpClientModule } from '@angular/common/http';
+...
+imports: [
+    BrowserModule,
+    AppRoutingModule,
+    BrowserAnimationsModule,
+    MatTableModule,
+    MatSortModule,
++   HttpClientModule,
+],
+
+```
+
+dans les imports du fichier `app.module.ts` pour que le front ait la capacité d'envoyer des requêtes.
+
+#### **Modification de la liste des utilisateurs**
+
+Tout d'abord, nous avons injecté le service `HttpClient` dans le composant de la liste de users `users-list.component.ts`.
+
+Ensuite, nous avons modifié la fonction `ngOnInit` du fichier `users-list.component.ts`.
+
+Enfin, nous avons réalisé une souscription à l'observable `request` et nous avons supprimé lme tableau de users du front car on le récupère depuis le backend à présent :
+
+`UsersListComponent`
+
+```typescript
+import { Component, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, lastValueFrom  } from 'rxjs';
+
+- export class User {
+-   constructor(
+-     public id: number,
+-     public password: string,
+-     public lastname: string,
+-     public firstname: string,
+-     public age: number
+-   ) {}
+- }
+
+- const users: User[] = [
+-   new User(0, 'mdp1', 'Doe', 'John', 23),
+-   new User(1, 'mdp2', 'Doe', 'Jane', 32)
+- ]
+
+@Component({
+  selector: 'app-users-list',
+  standalone: false,
+  
+  templateUrl: './users-list.component.html',
+  styleUrl: './users-list.component.scss'
+})
+
+
+export class UsersListComponent implements OnInit {
+  displayedColumns: string[] = ['id', 'lastname', 'firstname', 'age'];
+  - dataSource = users;
+  dataSource: any[] = []; // Tableau des utilisateurs récupérés
+
+  constructor(
+    private http: HttpClient
+) {}
+
+  ngOnInit() {
+    console.log("UsersListComponent initialized!");
+    this.loadUsers();  
+  }
+
+  loadUsers(): void {
+    const request: Observable<any> = this.http.get('http://localhost:3000/users/all', { observe: 'response' });
+    lastValueFrom(request).then(response => this.dataSource = response.body);    
+  }
+}
+```
+
+#### **Possibilité de problème de requête CORS**
+
+Pour régler le message d'erreur dans notre console web, nous avons activé CORS et ajouté l'origine [text](http://localhost:4200) de notre frontend :
+
+```bash
+  const app = await NestFactory.create(AppModule);
++ app.enableCors(
++    { 'origin':'http://localhost:4200' }
++  );
+```
+
+#### **Requête auprès du backend pour le login**
+
+À présent, nous souhaitons réaliser des requêtes pour s'identifier. Pour cela, on va générer un fichier `src/app/api-helper.service.ts`. À l'intérieur, nous avons initialisé la variable `base_url`, située dans les fichiers `environment` et nous avons implémenté la méthode `post()` :
+
+```typescript
+export class ApiHelperService {
+  private readonly base_url: string = environment.base_url;
+
+  constructor(private http: HttpClient) { }
+
+  post({ endpoint, data }: { endpoint: string; data: any }): Promise<any> {
+    return this.http.post(`${this.base_url}${endpoint}`, data).toPromise();
+  }
+}
+```
+
+Comme nous ne possédions pas de dossier `environments`, nous l'avons généré avec la commande :
+
+```bash
+ng generate environments
+```
+
+Ainsi, `environment.prod.ts` et `environment.ts` sont créés dans `src`.
+À l'intérieur se trouve la variable `base_url`.
+
+Une fois l'api en place, nous avons modifié `login()` afin de faire une requête `POST` sur le backend :
+
+```typescript
+  login(): void {
+    const username: string = (document.getElementById('username') as HTMLInputElement).value;
+    const password: string = (document.getElementById('password') as HTMLInputElement).value;
+    console.log(username, password); 
+    + this.api.post({endpoint: '/auth/login', data: { username, password }}).then(response => console.log(response));
+  }
+```
+
+Enfin, nous avons saisi `username = 1` et `password = password` à l'adresse [text](http://localhost:4200) et nous avons obtenu cette réponse :
+
+![](/fr-administration-front/assets/token.png)
