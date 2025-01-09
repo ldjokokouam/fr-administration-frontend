@@ -12,6 +12,6 @@ export class ApiHelperService {
   constructor(private http: HttpClient) { }
 
   post({ endpoint, data }: { endpoint: string; data: any }): Promise<any> {
-    return this.http.post(`${this.base_url}${endpoint}`, data).toPromise();
+    return lastValueFrom(this.http.post(`${this.base_url}${endpoint}`, data));
   }
 }
