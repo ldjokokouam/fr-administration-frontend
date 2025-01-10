@@ -5,7 +5,8 @@ import { UsersListComponent } from './users-list/users-list.component';
 
 const routes: Routes = [
   { path: 'users', component: UsersListComponent },
-  { path: '', component: LoginComponent }
+  { path: '', component: LoginComponent },
+  { path: 'profile', component:LoginComponent}
   
 ];
 
