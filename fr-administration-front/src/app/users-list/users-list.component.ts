@@ -46,4 +46,5 @@ export class UsersListComponent implements OnInit {
     const request: Observable<any> = this.http.get('http://localhost:3000/users/all', { observe: 'response' });
     lastValueFrom(request).then(response => this.dataSource = response.body);    
   }
+  
 }
