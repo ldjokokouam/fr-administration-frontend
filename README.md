@@ -851,3 +851,29 @@ Une fois l'api en place, nous avons modifié `login()` afin de faire une requêt
 Enfin, nous avons saisi `username = 1` et `password = password` à l'adresse [text](http://localhost:4200) et nous avons obtenu cette réponse :
 
 ![](/fr-administration-front/assets/token.png)
+
+## **Exercice 3 : Barre de navigation et déconnexion**
+
+### **Création du composant nav**
+Nous générons le composant nav qui représente la barre de navigation , en utilisant la commande Angular CLI : 
+```bash
+ng generate component nav
+```
+
+
+Cette commande nous crée les fichiers suivants dans notre projet :
+
+- **src/app/nav/nav.component.ts** : Le fichier TypeScript pour la logique du composant.
+- **src/app/nav/nav.component.html** : Le fichier HTML pour le template.
+- **src/app/nav/nav.component.scss** : Le fichier CSS pour le style.
+- **src/app/nav/nav.component.spec.ts** : Le fichier pour les tests unitaires.
+
+et nous met à jour notre fichier **src/app/app.module.ts** . 
+
+Nous incluons le NavComponent au niveau de **users-list.components.html** : 
+```bash
+<app-nav></app-nav>
+```
+
+### **Création du bouton logout** 
+Nous ajoutons du code HTML dans le fichier **src/app/nav/nav.component.html** de manière à afficher le bouton **Logout** uniquement si l'utilisateur est connecté, grâce à la directive *ngIf="isLogged".
