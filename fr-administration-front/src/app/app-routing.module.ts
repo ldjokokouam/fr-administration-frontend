@@ -7,7 +7,7 @@ import { authGuard } from './guards/auth.guard';
 const routes: Routes = [
   { path: 'users', component: UsersListComponent, canActivate: [authGuard] },
   { path: 'login', component: LoginComponent },
-  {path: '', redirectTo:'login', pathMatch:'full'}
+  { path: '', redirectTo:'login', pathMatch:'full'}
 ];
 
 @NgModule({
