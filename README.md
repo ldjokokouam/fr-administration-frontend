@@ -811,7 +811,7 @@ export class UsersListComponent implements OnInit {
 
 #### **Possibilité de problème de requête CORS**
 
-Pour régler le message d'erreur dans notre console web, nous avons activé CORS et ajouté l'origine [text](http://localhost:4200) de notre frontend :
+Pour régler le message d'erreur dans notre console web, nous avons activé CORS et ajouté l'origine [http://localhost:4200](http://localhost:4200) de notre frontend :
 
 ```bash
   const app = await NestFactory.create(AppModule);
@@ -856,7 +856,7 @@ Une fois l'api en place, nous avons modifié `login()` afin de faire une requêt
   }
 ```
 
-Enfin, nous avons saisi `username = 1` et `password = password` à l'adresse [text](http://localhost:4200) et nous avons obtenu cette réponse :
+Enfin, nous avons saisi `username = 1` et `password = password` à l'adresse [http://localhost:4200](http://localhost:4200) et nous avons obtenu cette réponse :
 
 ![](/fr-administration-front/assets/token.png)
 
@@ -885,3 +885,5 @@ Nous incluons le NavComponent au niveau de **users-list.components.html** :
 
 ### **Création du bouton logout** 
 Nous ajoutons du code HTML dans le fichier **src/app/nav/nav.component.html** de manière à afficher le bouton **Logout** uniquement si l'utilisateur est connecté, grâce à la directive *ngIf="isLogged".
+#### **Sauvegarde du JWT et interceptors**
+
