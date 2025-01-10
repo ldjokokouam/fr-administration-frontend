@@ -542,7 +542,7 @@ Nous avons modifié le contrôleur **users.Controller** pour inclure la garde **
 - Option 1 : Protéger toutes les routes du contrôleur, en ajoutant **@UseGuards(AuthGuard('jwt'))** au niveau du contrôleur.
 - Option 2 : Protéger uniquement certaines routes, en ajoutant **@UseGuards(AuthGuard('jwt'))** uniquement sur les méthodes que nous voulions protéger.
 
-Nous nous sommes penchées sur la première option, souhaitant maximiser notre sécurité.
+Nous nous sommes penchées sur la deuxième option, souhaitant protéger que les routes que nous jugeons "sensibles" comme le **delete** et le **put** pour nos users par exemple.
 
 Pour tester, n'importe quelle méthode, la **get all users** par exemple, il faut se connecter (**login**) avant, de récupérer le token renvoyé que l'on vient inclure dans notre requête **get all users** : 
 
@@ -581,6 +581,14 @@ Ainsi, lorsqu'on fait **curl -X http://localhost:3000 -v**, on obtient pleins d'
 ![](/fr-administration-front/assets/helmet.png)
 
 Helmet supprime le header **X-Powered-By** , rendant notre application moins exposée et la protégeant des attaques comme e clickjacking, l'exécution de scripts malveillants (XSS), et bien plus encore.
+
+## **8. Développement**
+Dans cette partie , nous avons fait le développement de **Rôles** pour l'instant. Nous y reviendrons plus tard, après avoir fini tout le frontend. 
+
+## Perspectives et réalisation 
+Nous pensions avoir fini le backend, mais nous venons de réaliser que nous avons ommis la partie **TypeORM, Repository et données**.
+Nous avions donc dû créer une base de données **mydatadatabase.db** dans laquelle nous avons stocké les entités users, associations et rôles.
+Par conséquent nous avons dû modifier les services et les controllers ainsi que les points specs de ces trois entités, et refaire des tests avec Postman. 
 
 # Frontend
 
