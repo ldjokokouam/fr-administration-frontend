@@ -13,7 +13,11 @@ import { UsersListComponent } from './users-list/users-list.component';
 
 import { RouterModule } from '@angular/router';
 import { NavComponent } from './nav/nav.component';
+<<<<<<< HEAD
 import { ProfileComponent } from './profile/profile.component';
+=======
+import { AssociationsListComponent } from './associations-list/associations-list.component';
+>>>>>>> fa471bfcd2a6a945b327e4e447ae989c47a7a0fc
 
 
 
@@ -23,7 +27,11 @@ import { ProfileComponent } from './profile/profile.component';
     UsersListComponent,
     LoginComponent,
     NavComponent,
+<<<<<<< HEAD
     ProfileComponent
+=======
+    AssociationsListComponent
+>>>>>>> fa471bfcd2a6a945b327e4e447ae989c47a7a0fc
   ],
   imports: [
     BrowserModule,
