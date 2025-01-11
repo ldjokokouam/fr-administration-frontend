@@ -13,6 +13,7 @@ import { UsersListComponent } from './users-list/users-list.component';
 
 import { RouterModule } from '@angular/router';
 import { NavComponent } from './nav/nav.component';
+import { AssociationsListComponent } from './associations-list/associations-list.component';
 
 
 
@@ -21,7 +22,8 @@ import { NavComponent } from './nav/nav.component';
     AppComponent,
     UsersListComponent,
     LoginComponent,
-    NavComponent
+    NavComponent,
+    AssociationsListComponent
   ],
   imports: [
     BrowserModule,
