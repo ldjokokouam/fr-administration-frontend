@@ -1,7 +1,7 @@
-import { Injectable } from '@angular/core';
-import { environment } from '../environments/environment.prod';
 import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { lastValueFrom } from 'rxjs';
+import { environment } from '../environments/environment.prod';
 
 @Injectable({
   providedIn: 'root'
@@ -14,4 +14,10 @@ export class ApiHelperService {
   post({ endpoint, data }: { endpoint: string; data: any }): Promise<any> {
     return lastValueFrom(this.http.post(`${this.base_url}${endpoint}`, data));
   }
+
+  get({ endpoint }: { endpoint: string }): Promise<any> {
+    return lastValueFrom(this.http.get(`${this.base_url}${endpoint}`));
+  }
+
+  
 }

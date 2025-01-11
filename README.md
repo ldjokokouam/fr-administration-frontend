@@ -933,3 +933,36 @@ Avant de rajouter ceci au **head** de **index.html** :
 
 - Liens de navigation : Les liens Users et Associations sont placés dans une liste avec les classes nav-link et nav-item pour un design cohérent.
 
+
+## **Exercice 4 **
+### **Accés au profil utilisateur et mise à jour des informations (changement de nom et de mot de passe).**
+Nous commençons par générer un nouveau composant **profile** : 
+```bash
+ng generate component profile
+```
+
+Nous rajoutons à notre fichier **app-routing.module.ts** la route : 
+```bash
+{ path: 'profile', component: ProfileComponent, canActivate: [authGuard] }
+```
+
+Nous développons ensuite **profile.component.ts** dans lequel nous récupérons les données de l'utilisateur. 
+
+Nous privilégions : 
+```bash
+loadUserProfile(): void {
+  const userId = this.tokenStorageService.getUserId();
+}
+```
+
+car la méthode : 
+```bash
+loadUserProfile(): void {
+  const id: string = (document.getElementById('id') as HTMLInputElement).value;
+}
+```
+est utile si l'ID utilisateur est spécifiquement saisi par l'utilisateur ou sélectionné dans une liste déroulante, et n'est pas stocké dans un token JWT.
+
+Encore une fois, nous utilisons l'ApiHelperService pour récupérer les données du profil utilisateur qu'on affiche dans le **profile.component.html**
+
+Nous rajoutons aussi la méthode **getUserId()** au **TokenStorageService**

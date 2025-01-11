@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { ApiHelperService } from '../api-helper.service';
 import { TokenStorageService } from '../services/token-storage.service';
-import { Router } from '@angular/router';
 
 
 @Component({
@@ -19,11 +19,11 @@ export class LoginComponent implements OnInit {
     private tokenStorageService: TokenStorageService,
     private router: Router
   ) {}
-    
+
   login(): void {
     const username: string = (document.getElementById('username') as HTMLInputElement).value;
     const password: string = (document.getElementById('password') as HTMLInputElement).value;
-    console.log(username, password); 
+    console.log(username, password);
     this.api.post({endpoint: '/auth/login', data: { username, password }}).then(response => {
       this.tokenStorageService.save(response.access_token);
       console.log("response :", response);
