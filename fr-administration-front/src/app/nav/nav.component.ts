@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { TokenStorageService } from '../services/token-storage.service';
 
 @Component({
   selector: 'app-nav',
@@ -9,13 +11,23 @@ import { Component } from '@angular/core';
 })
 
 export class NavComponent {
-  service: any;
-  route: any;
+  isLogged = false;
+
+  constructor(
+    private tokenStorageService: TokenStorageService,
+    private router: Router
+  ) {}
+
+  ngOnInit(): void {
+    this.isLogged = this.tokenStorageService.isLogged();
+  }
+
   logout(): void {
-    console.log("click on logout !");
-
-    this.service.clear();
-    this.route.navigateByUrl("/login");
-
+    this.tokenStorageService.clear();
+    this.router.navigateByUrl('/login');
+  }
 }
-}
+
+
+
+

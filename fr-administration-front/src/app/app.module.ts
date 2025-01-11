@@ -11,6 +11,7 @@ import { LoginComponent } from './login/login.component';
 
 import { UsersListComponent } from './users-list/users-list.component';
 
+import { RouterModule } from '@angular/router';
 import { NavComponent } from './nav/nav.component';
 
 
@@ -26,11 +27,12 @@ import { NavComponent } from './nav/nav.component';
     BrowserModule,
     AppRoutingModule,
     MatTableModule,
-    FormsModule
+    FormsModule,
+    RouterModule
   ],
   providers: [
     provideAnimationsAsync(),
-    provideHttpClient(), // Nouvelle méthode pour fournir le service HttpClient
+    provideHttpClient(), 
     {
       provide: HTTP_INTERCEPTORS,
       useClass: TokenHttpInterceptor,

@@ -884,6 +884,52 @@ Nous incluons le NavComponent au niveau de **users-list.components.html** :
 ```
 
 ### **Création du bouton logout** 
-Nous ajoutons du code HTML dans le fichier **src/app/nav/nav.component.html** de manière à afficher le bouton **Logout** uniquement si l'utilisateur est connecté, grâce à la directive *ngIf="isLogged".
-#### **Sauvegarde du JWT et interceptors**
+Nous ajoutons du code HTML dans le fichier **src/app/nav/nav.component.html** de manière à afficher le bouton **Logout**. 
+
+#### **Logique derrière le click**
+Nous implémentons la méthode logout() dans **nav.component.ts** et nous nous assurons de supprimer les informations stockées dans le **localstorage** du navigateur et de rediriger l'utilisateur sur la page de login.
+
+#### **Design Nav barre**
+Pour le design de la nav barre, nous avons utilisé la classe navbar de Bootstrap 5, pour la qualité des styles responsive. Grâce à navbar-expand-lg, la barre s'adapte aux écrans de différentes tailles.
+
+#### **installation Bootstrap**
+Nous avons installé Bootstrap avec cette commande : 
+```bash
+npm install bootstrap
+```
+Puis nous avons rajouté ceci dans notre fichier **angular.json**: 
+```bash
+"styles": [
+  "src/styles.css",
+  "node_modules/bootstrap/dist/css/bootstrap.min.css"
+],
+"scripts": [
+  "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
+]
+```
+Dans le **head** du **index.html**, on n'oublie pas de mettre : 
+```bash
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+```
+
+Pour le menu déroulant **Profile**, nous avons eu recours à un icône profile, que nous sommes allées trouver sur FontAwesome. Pour cela, nous avons installé cette commande : 
+```bash
+npm install @fortawesome/fontawesome-free
+```
+
+Puis nous sommes allées configurer notre fichier **angular.json**: 
+```bash
+"styles": [
+    "@angular/material/prebuilt-themes/rose-red.css",
+    "src/styles.scss",
+    "node_modules/@fortawesome/fontawesome-free/css/all.min.css"
+    ],
+```
+
+Avant de rajouter ceci au **head** de **index.html** :
+```bash
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+```
+
+- Liens de navigation : Les liens Users et Associations sont placés dans une liste avec les classes nav-link et nav-item pour un design cohérent.
 

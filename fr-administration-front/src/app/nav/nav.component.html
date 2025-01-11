@@ -1,4 +1,42 @@
-<div>
-    <button>Logout</button>
-  </div>
-  
+<nav class="navbar navbar-expand-lg">
+  <div class="container-xl">
+    <!-- Logo et Nom de la Navbar -->
+    <a class="navbar-brand d-flex align-items-center" style="color: white; font-weight: bold;">
+      <img src="assets/logo_fox.png" alt="Logo" width="40" height="40" class="me-2" />
+      Wild Fox
+    </a>
+
+    <!-- Bouton de menu (mobile) -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu déroulant et autres liens -->
+    <div class="collapse navbar-collapse" id="navbarScroll">
+      <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" routerLink="/users" style="color: white;">Users</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/associations" style="color: white;">Associations</a>
+        </li>
+      </ul>
+
+      <!-- Profile Dropdown (à droite) -->
+      <div class="d-flex justify-content-end">
+        <div class="dropdown">
+          <a class="btn btn-outline-secondary dropdown-toggle" routerLink="/profile" id="profileDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="d-flex align-items-center">
+              <!-- Remplace le cercle bleu par l'icône de l'utilisateur -->
+              <i class="fa-solid fa-user" style="font-size: 24px; color: #fff;"></i> 
+            </span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+            <li><a class="dropdown-item" routerLink="/profile">Profile</a></li>
+            <li><button class="dropdown-item" (click)="logout()">Logout</button></li>
+          </ul>
+        </div>
+      </div>
+    </div> <!-- Fermeture de collapse navbar-collapse -->
+  </div> <!-- Fermeture de container-xl -->
+</nav>

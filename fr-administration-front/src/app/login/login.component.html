@@ -1,11 +1,17 @@
-<div>
-  <label for="username">Username</label>
-  <input type="text" id="username" placeholder="username" />
-  <label for="password">Password</label>
-  <input type="password" id="password" placeholder="password" />
-  <a (click)="login()"><button>Login</button></a>
+<div class="d-flex justify-content-md-center align-items-center vh-100">
+  <div class="card text-center" style="width: 18rem;">
+    <div class="card-body">
+      <h5 class="card-title">Login</h5>
+      <h6 class="card-subtitle mb-2 text-body-secondary">Veuillez vous authentifier pour continuer</h6>
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="username" />
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="password" />
+      <div class="mt-2">
+        <a (click)="login()" class="btn btn-primary">Login</a>
+      </div>
+    </div>
+  </div>
+  <div>
+  </div>
 </div>
-
-
-
-  
