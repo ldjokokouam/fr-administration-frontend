@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { lastValueFrom, Observable } from 'rxjs';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { lastValueFrom, Observable } from 'rxjs';
 
 
 @Component({
@@ -12,7 +12,7 @@ import { Router } from '@angular/router';
   styleUrl: './associations-list.component.scss'
 })
 export class AssociationsListComponent implements OnInit{
-  displayedColumns: string[] = ['id', 'users', 'name'];
+  displayedColumns: string[] = ['id', 'name', 'users'];
   dataSource: any[] = [];
 
   constructor(
@@ -22,7 +22,7 @@ export class AssociationsListComponent implements OnInit{
 
   ngOnInit() {
     console.log("AssociationsListComponent initialized!");
-    this.loadAssociations();  
+    this.loadAssociations();
   }
 
   loadAssociations(): void {
