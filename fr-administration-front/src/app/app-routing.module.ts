@@ -11,6 +11,7 @@ import { UsersListComponent } from './users-list/users-list.component';
 import { DeleteUserComponent } from './delete-user/delete-user.component';
 import { AddAssociationComponent } from './add-association/add-association.component';  
 import { DeleteAssociationComponent } from './delete-association/delete-association.component';
+import { ModifierAssociationComponent } from './modifier-association/modifier-association.component';
 
 const routes: Routes = [
   { path: 'users', component: UsersListComponent, canActivate: [authGuard] },
@@ -26,6 +27,7 @@ const routes: Routes = [
   
   { path: 'deleteUser', component: DeleteUserComponent },
   { path: 'addAssociation', component: AddAssociationComponent },
+  { path: 'modifierAssociation', component: ModifierAssociationComponent },
   { path: 'deleteAssociation', component: DeleteAssociationComponent }
 ];
 

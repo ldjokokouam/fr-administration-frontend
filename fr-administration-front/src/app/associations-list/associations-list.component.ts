@@ -35,6 +35,11 @@ export class AssociationsListComponent implements OnInit{
     console.log("Add association clicked!");
   }
 
+  onUpdateAssociation(): void {
+    this.router.navigate(['/modifierAssociation']);
+    console.log("Update association clicked!");
+  }
+
   onDeleteAssociation(): void {
     this.router.navigate(['/deleteAssociation']);
     console.log("Delete association clicked!");
