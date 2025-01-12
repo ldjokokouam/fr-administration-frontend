@@ -15,6 +15,7 @@ import { RouterModule } from '@angular/router';
 import { AssociationsListComponent } from './associations-list/associations-list.component';
 import { NavComponent } from './nav/nav.component';
 import { ProfileComponent } from './profile/profile.component';
+import { ModifierProfileComponent } from './modifier-profile/modifier-profile.component';
 
 
 
@@ -25,7 +26,8 @@ import { ProfileComponent } from './profile/profile.component';
     LoginComponent,
     NavComponent,
     ProfileComponent,
-    AssociationsListComponent
+    AssociationsListComponent,
+    ModifierProfileComponent
   ],
   imports: [
     BrowserModule,

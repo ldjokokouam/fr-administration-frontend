@@ -18,6 +18,10 @@ export class ApiHelperService {
   get({ endpoint }: { endpoint: string }): Promise<any> {
     return lastValueFrom(this.http.get(`${this.base_url}${endpoint}`));
   }
-
+  
+  put({ endpoint, data }: { endpoint: string; data: any }): Promise<any> {
+    return lastValueFrom(this.http.put(`${this.base_url}${endpoint}`, data));
+  }
+  
   
 }
