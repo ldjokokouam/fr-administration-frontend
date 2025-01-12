@@ -22,6 +22,10 @@ export class ApiHelperService {
   put({ endpoint, data }: { endpoint: string; data: any }): Promise<any> {
     return lastValueFrom(this.http.put(`${this.base_url}${endpoint}`, data));
   }
+
+  delete({ endpoint, data }: { endpoint: string; data: any }): Promise<any> {
+    return lastValueFrom(this.http.delete(`${this.base_url}${endpoint}`, data));
+  }
   
   
 }

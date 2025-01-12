@@ -4,7 +4,15 @@
     <!-- Contenu de la page Users List -->
     <div class="my-4">
       <h2>Associations List</h2>
-      <!-- Le reste de la page -->
+
+      <div class="mb-3">
+        <div class="mt-2">
+          <!-- Bouton pour ajouter un utilisateur -->
+          <a (click)="onAddAssociation()" class="btn btn-primary">+ Add Association</a>
+          <!-- Bouton Delete User -->
+          <a (click)="onDeleteAssociation()" class="btn btn-danger ms-2">- Delete Association</a>
+        </div>
+      </div>
     </div>
 
     <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 m-0">

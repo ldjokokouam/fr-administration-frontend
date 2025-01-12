@@ -54,4 +54,9 @@ export class UsersListComponent implements OnInit {
     this.router.navigate(['/addUser']);
     console.log("Add user clicked!");
   }
+
+  onDeleteUser(): void {
+    this.router.navigate(['/deleteUser']);
+    console.log("Delete user clicked!");
+  }
 }

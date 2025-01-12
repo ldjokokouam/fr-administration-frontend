@@ -19,7 +19,13 @@ import { ProfileComponent } from './profile/profile.component';
 
 import { MatIconModule } from '@angular/material/icon';
 import { AddUserComponent } from './add-user/add-user.component';
+<<<<<<< HEAD
 import { UserProfileComponent } from './user-profile/user-profile.component';
+=======
+import { DeleteUserComponent } from './delete-user/delete-user.component';
+import { AddAssociationComponent } from './add-association/add-association.component';
+import { DeleteAssociationComponent } from './delete-association/delete-association.component';
+>>>>>>> 0fa64d5 (Ajout de deleteuser, deleteassociation et addassociation)
 
 
 @NgModule({
@@ -32,7 +38,13 @@ import { UserProfileComponent } from './user-profile/user-profile.component';
     AssociationsListComponent,
     ModifierProfileComponent,
     AddUserComponent,
+<<<<<<< HEAD
     UserProfileComponent
+=======
+    DeleteUserComponent,
+    AddAssociationComponent,
+    DeleteAssociationComponent
+>>>>>>> 0fa64d5 (Ajout de deleteuser, deleteassociation et addassociation)
   ],
   imports: [
     BrowserModule,
