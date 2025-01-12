@@ -6,8 +6,8 @@
     <form id="addAssociationForm">
   
         <div class="mb-3">
-            <label for="associationMembers" class="form-label">Select Members</label>
-            <select multiple class="form-control" id="associationMembers" required>
+            <label for="idUsers" class="form-label">Select Members</label>
+            <select multiple class="form-control" id="idUsers" required>
                 <option *ngFor="let user of dataSource" [value]="user.id">{{ user.firstname }} {{ user.lastname }}</option>
             </select>
         </div>
