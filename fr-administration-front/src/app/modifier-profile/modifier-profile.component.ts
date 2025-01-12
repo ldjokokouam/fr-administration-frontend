@@ -53,6 +53,11 @@ export class ModifierProfileComponent implements OnInit {
       alert('Utilisateur non connecté.');
       return;
     }
+    if (this.user.age < 1 || this.user.age > 80) {
+      alert('L\'âge doit être compris entre 1 et 80.');
+      return;
+    }
+    
 
     // Envoi des données au serveur pour mise à jour du profil
     this.api.put({ endpoint: `/users/${userId}`, data: this.user }).then(
