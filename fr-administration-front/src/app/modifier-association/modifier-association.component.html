@@ -3,33 +3,32 @@
 <div class="container-xl my-4 vh-100">
   <div class="card shadow-sm mt-4">
     <div class="card-header bg-color text-white">
-      <h5 class="mb-0 ">Ajouter nouvelle association</h5>
+      <h5 class="mb-0">Modifier association</h5>
     </div>
     <div class="card-body">
-
-
 
     <!-- Formulaire pour modifier une association -->
     <form id="updateAssociationForm">
   
         <div class="mb-3">
-            <label for="idAssociation" class="form-label">Selectionner un membre à ajouter à l'association</label>
-            <select multiple class="form-control" id="idUsers" required>
-                <option *ngFor="let user of dataSource" [value]="user.id">{{ user.firstname }} {{ user.lastname }}</option>
+            <label for="idAssociation" class="form-label">Choisir l'association à modifier :  </label>
+            <select id="idAssociation" required class="form-control">
+                <option *ngFor="let association of dataSource" [value]="association.id">{{ association.name }}</option>
             </select>
         </div>
   
         <div class="mb-3">
-          <label for="name" class="form-label">Name</label>
+          <label for="name" class="form-label">Nouveau nom</label>
           <input type="text" class="form-control" id="name" required placeholder="Enter name">
         </div>
 
-        <div class="mt-2">
+        <div class="mt-4 text-center">
             <a (click)="onSubmit()" class="btn btn-primary custom-color-btn">Mettre à jour</a>
           </div>
-    </form>
+        </form>
+      </div>
     </div>
-    </div>
-</div>
-
-<app-footer></app-footer>
+  </div>
+  
+  
+  <app-footer></app-footer>
