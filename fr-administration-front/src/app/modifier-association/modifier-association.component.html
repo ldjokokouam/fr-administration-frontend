@@ -1,0 +1,24 @@
+<app-nav></app-nav>
+
+<div class="container mt-4">
+    <h2>Update Association</h2>
+    <!-- Formulaire pour modifier une association -->
+    <form id="updateAssociationForm">
+  
+        <div class="mb-3">
+            <label for="idAssociation" class="form-label">Select Members</label>
+            <select id="idAssociation" required class="form-control">
+                <option *ngFor="let association of dataSource" [value]="association.id">{{ association.name }}</option>
+            </select>
+        </div>
+  
+        <div class="mb-3">
+          <label for="name" class="form-label">Name</label>
+          <input type="text" class="form-control" id="name" required placeholder="Enter name">
+        </div>
+
+        <div class="mt-2">
+            <a (click)="onSubmit()" class="btn btn-primary">Update Association</a>
+          </div>
+    </form>
+</div>

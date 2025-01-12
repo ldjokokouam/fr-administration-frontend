@@ -18,12 +18,13 @@ import { NavComponent } from './nav/nav.component';
 import { ProfileComponent } from './profile/profile.component';
 
 import { MatIconModule } from '@angular/material/icon';
-import { AddUserComponent } from './add-user/add-user.component';
-import { UserProfileComponent } from './user-profile/user-profile.component';
-import { DeleteUserComponent } from './delete-user/delete-user.component';
 import { AddAssociationComponent } from './add-association/add-association.component';
+import { AddUserComponent } from './add-user/add-user.component';
 import { DeleteAssociationComponent } from './delete-association/delete-association.component';
+import { DeleteUserComponent } from './delete-user/delete-user.component';
 import { FooterComponent } from './footer/footer.component';
+import { ModifierAssociationComponent } from './modifier-association/modifier-association.component';
+import { UserProfileComponent } from './user-profile/user-profile.component';
 
 
 @NgModule({
@@ -40,7 +41,8 @@ import { FooterComponent } from './footer/footer.component';
     DeleteUserComponent,
     AddAssociationComponent,
     DeleteAssociationComponent,
-    FooterComponent
+    FooterComponent,
+    ModifierAssociationComponent
   ],
   imports: [
     BrowserModule,
