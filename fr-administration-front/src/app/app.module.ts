@@ -23,6 +23,7 @@ import { UserProfileComponent } from './user-profile/user-profile.component';
 import { DeleteUserComponent } from './delete-user/delete-user.component';
 import { AddAssociationComponent } from './add-association/add-association.component';
 import { DeleteAssociationComponent } from './delete-association/delete-association.component';
+import { FooterComponent } from './footer/footer.component';
 
 
 @NgModule({
@@ -38,7 +39,8 @@ import { DeleteAssociationComponent } from './delete-association/delete-associat
     UserProfileComponent,
     DeleteUserComponent,
     AddAssociationComponent,
-    DeleteAssociationComponent
+    DeleteAssociationComponent,
+    FooterComponent
   ],
   imports: [
     BrowserModule,

@@ -1,9 +1,9 @@
 <app-nav></app-nav>
 
-<div class="container-xl">
+<div class="container-xl vh-100">
 <!-- Table des utilisateurs -->
 <div class="my-4">
-    <h2>Users List</h2>
+    <h2>Liste des utilisateurs</h2>
 </div>
 
 <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 m-0">
@@ -14,12 +14,12 @@
     </ng-container>
   
     <ng-container matColumnDef="lastname">
-      <th mat-header-cell *matHeaderCellDef> Lastname </th>
+      <th mat-header-cell *matHeaderCellDef> Nom </th>
       <td mat-cell *matCellDef="let user"> {{user.lastname}} </td>
     </ng-container>
   
     <ng-container matColumnDef="firstname">
-      <th mat-header-cell *matHeaderCellDef> Firstname </th>
+      <th mat-header-cell *matHeaderCellDef> Prénom </th>
       <td mat-cell *matCellDef="let user"> {{user.firstname}} </td>
     </ng-container>
   
@@ -30,7 +30,7 @@
   
     <!-- Colonne pour l'icône poubelle -->
     <ng-container matColumnDef="actions">
-      <th mat-header-cell *matHeaderCellDef> Actions </th>
+      <th mat-header-cell *matHeaderCellDef>  </th>
       <td mat-cell *matCellDef="let user">
         <button (click)="deleteUser(user)" mat-icon-button>
           <mat-icon>delete</mat-icon>
@@ -43,3 +43,7 @@
   </table>
 </div>
 
+
+
+
+<app-footer></app-footer>

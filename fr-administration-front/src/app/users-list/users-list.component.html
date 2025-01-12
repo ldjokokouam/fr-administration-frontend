@@ -1,6 +1,6 @@
 <app-nav></app-nav>
 
-<div class="container-xl">
+<div class="container-xl vh-100">
   <!-- Contenu de la page Users List -->
   <div class="my-4">
     <h2>Liste des utilisateurs</h2>
@@ -9,9 +9,9 @@
     <div class="mb-3">
       <div class="mt-2">
         <!-- Bouton pour ajouter un utilisateur -->
-        <a (click)="onAddUser()" class="btn btn-primary">+ Add User</a>
+        <a (click)="onAddUser()" class="btn custom-color-btn  ">+ Ajouter utilisateur</a>
         <!-- Bouton Delete User -->
-        <a (click)="onDeleteUser()" class="btn btn-danger ms-2">- Delete User</a>
+        <a (click)="onDeleteUser()" class="btn custom-color ms-2">- Supprimer utilisateur</a>
       </div>
     </div>
   </div>
@@ -27,13 +27,13 @@
 
     <!-- Colonne Lastname -->
     <ng-container matColumnDef="lastname">
-      <th mat-header-cell *matHeaderCellDef> Lastname </th>
+      <th mat-header-cell *matHeaderCellDef> Nom </th>
       <td mat-cell *matCellDef="let user"> {{user.lastname}} </td>
     </ng-container>
 
     <!-- Colonne Firstname -->
     <ng-container matColumnDef="firstname">
-      <th mat-header-cell *matHeaderCellDef> Firstname </th>
+      <th mat-header-cell *matHeaderCellDef> Prénom </th>
       <td mat-cell *matCellDef="let user"> {{user.firstname}} </td>
     </ng-container>
 
@@ -56,3 +56,6 @@
     <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
   </table>
 </div>
+
+
+<app-footer></app-footer>
