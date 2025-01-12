@@ -1,20 +1,20 @@
 <app-nav></app-nav>
 
-<div class="container-xl">
+<div class="container-xl vh-100">
     <!-- Contenu de la page Users List -->
     <div class="my-4">
-      <h2>Associations List</h2>
+      <h2>Liste des associations</h2>
 
       <div class="mb-3">
         <div class="mt-2">
           <!-- Bouton pour ajouter un Association -->
-          <a (click)="onAddAssociation()" class="btn btn-primary">+ Add Association</a>
+          <a (click)="onAddAssociation()" class="btn btn-primary custom-color-btn">+ Ajouter Association</a>
 
           <!-- Bouton Modifier Association -->
-          <a (click)="onUpdateAssociation()" class="btn btn-warning ms-2">✎ Update Association</a> 
+          <a (click)="onUpdateAssociation()" class="btn btn-warning ms-2">✎ Modifier Association</a> 
         
           <!-- Bouton Delete Association -->
-          <a (click)="onDeleteAssociation()" class="btn btn-danger ms-2">- Delete Association</a>
+          <a (click)="onDeleteAssociation()" class="btn btn-danger ms-2">- Supprimer Association</a>
         </div>
         
       </div>
@@ -23,17 +23,17 @@
     <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 m-0">
 
         <ng-container matColumnDef="id">
-        <th mat-header-cell *matHeaderCellDef> id </th>
+        <th mat-header-cell *matHeaderCellDef> ID </th>
         <td mat-cell *matCellDef="let association"> {{association.id}} </td>
         </ng-container>
     
         <ng-container matColumnDef="name">
-        <th mat-header-cell *matHeaderCellDef> Name </th>
+        <th mat-header-cell *matHeaderCellDef> Nom </th>
         <td mat-cell *matCellDef="let association"> {{association.name}} </td>
         </ng-container>
 
         <ng-container matColumnDef="users">
-        <th mat-header-cell *matHeaderCellDef> Users </th>
+        <th mat-header-cell *matHeaderCellDef> Membres </th>
         <td mat-cell *matCellDef="let association">
             <ul>
             <li *ngFor="let user of association.users">
@@ -49,3 +49,6 @@
     </table>
 
 </div>
+
+
+<app-footer></app-footer>

@@ -1,7 +1,11 @@
 <app-nav></app-nav>
 
-<div class="container mt-4">
-    <h2>Add New Association</h2>
+<div class="container-xl my-4 vh-100">
+  <div class="card shadow-sm mt-4">
+    <div class="card-header bg-color text-white">
+      <h5 class="mb-0">Ajouter nouvelle association</h5>
+    </div>
+    <div class="card-body">    
     <!-- Formulaire pour ajouter une association -->
     <form id="addAssociationForm">
   
@@ -17,8 +21,13 @@
           <input type="text" class="form-control" id="name" required placeholder="Enter name">
         </div>
 
-        <div class="mt-2">
-            <a (click)="onSubmit()" class="btn btn-primary">Add Association</a>
+        <div class="mt-4 text-center">
+            <a (click)="onSubmit()" class="btn btn-primary custom-color-btn">Ajouter association</a>
           </div>
-    </form>
+        </form>
+    </div>
+  </div>
 </div>
+
+
+<app-footer></app-footer>

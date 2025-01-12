@@ -1,9 +1,8 @@
 import { HttpClient } from '@angular/common/http';
-import { Component } from '@angular/core';
-import { OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { ApiHelperService } from '../api-helper.service';
 import { lastValueFrom, Observable } from 'rxjs';
+import { ApiHelperService } from '../api-helper.service';
 
 @Component({
   selector: 'app-modifier-association',

@@ -1,13 +1,86 @@
 button {
-    background-color: rgb(197, 1, 1);
+  background-color: rgb(197, 1, 1);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+button:hover {
+  background-color: darkred;
+}
+
+
+/* Appliquer une largeur égale à toutes les colonnes */
+table th,
+table td {
+  width: 20%; /* Réduire un peu la largeur des colonnes */
+  max-width: 20%; /* Ajuster si nécessaire */
+  text-overflow: ellipsis; /* Gestion du dépassement de texte */
+  overflow: hidden;
+  white-space: nowrap; /* Empêche le texte de s'étaler sur plusieurs lignes */
+  padding-left: 10px; /* Réduire le padding à gauche pour se rapprocher du bord */
+  padding-right: 10px; /* Réduire également le padding à droite */
+}
+
+/* Style général du tableau */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #7a0000; 
+  border: 2px solid #7a0000; 
+  border-radius: 10px; /* Arrondi des bords du tableau */
+  overflow: hidden; /* Assure que le contenu reste dans le tableau */
+  margin-bottom: 20px; /* Ajout d'une marge en bas pour espacer le tableau */
+}
+
+/* Style des cellules d'entête */
+th {
+  background-color: #7a0000;  /* Couleur de fond pour l'en-tête */
+  color: white; /* Texte en blanc */
+  padding: 12px;
+  font-weight: bold; /* Texte en gras */
+  text-align: center; /* Centrer l'entête */
+  border-bottom: 2px solid #7a0000;  /* Ligne de séparation des en-têtes */
+}
+
+/* Style des cellules du tableau */
+td {
+  background-color: #fbfbfb; /* Couleur de fond pour le corps du tableau */
+  color: black; /* Texte en noir */
+  padding: 12px;
+  text-align: center; /* Centrer le contenu des cellules */
+  border-bottom: 1px solid #725f61; /* Ligne de séparation des cellules */
+}
+
+/* Style pour la dernière ligne (supprime la bordure du bas) */
+tr:last-child td {
+  border-bottom: none;
+}
+
+.custom-color-btn {
+  background-color: #d8320d; /* Remplace #ff5733 par la couleur de ta palette */
+  border-color: #d8320d;    /* Ajoute une bordure de la même couleur */
+  color: white;             /* Ajuste la couleur du texte si nécessaire */
+}
+
+.custom-color-btn:hover {
+  background-color: #f33b12; /* Couleur légèrement plus sombre au survol */
+  border-color: #f33b12;
+}
+
+
+.custom-color{
+  background-color: rgb(197, 1, 1);
     color: white;
     border: none;
     padding: 8px 16px;
     cursor: pointer;
     border-radius: 4px;
-  }
+}
   
-  button:hover {
-    background-color: darkred;
-  }
-  
+.custom-color:hover {
+  background-color: darkred;
+}
+

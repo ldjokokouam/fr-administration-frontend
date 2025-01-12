@@ -11,7 +11,7 @@ import { lastValueFrom, Observable } from 'rxjs';
   styleUrl: './delete-association.component.scss'
 })
 export class DeleteAssociationComponent {
-  displayedColumns: string[] = ['id', 'users', 'name', 'actions'];
+  displayedColumns: string[] = ['id', 'name', 'users', 'actions'];
   dataSource: any[] = [];
 
   constructor(
