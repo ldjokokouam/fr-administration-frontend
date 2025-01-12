@@ -17,6 +17,8 @@ import { NavComponent } from './nav/nav.component';
 import { ProfileComponent } from './profile/profile.component';
 import { ModifierProfileComponent } from './modifier-profile/modifier-profile.component';
 
+import { MatIconModule } from '@angular/material/icon';
+import { AddUserComponent } from './add-user/add-user.component';
 
 
 @NgModule({
@@ -27,7 +29,8 @@ import { ModifierProfileComponent } from './modifier-profile/modifier-profile.co
     NavComponent,
     ProfileComponent,
     AssociationsListComponent,
-    ModifierProfileComponent
+    ModifierProfileComponent,
+    AddUserComponent
   ],
   imports: [
     BrowserModule,
@@ -36,7 +39,8 @@ import { ModifierProfileComponent } from './modifier-profile/modifier-profile.co
     FormsModule,
     RouterModule,
     ReactiveFormsModule,
-    HttpClientModule
+    HttpClientModule,
+    MatIconModule
   ],
   providers: [
     provideAnimationsAsync(),

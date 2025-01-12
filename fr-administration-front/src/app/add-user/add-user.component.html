@@ -1,0 +1,29 @@
+<div class="container mt-4">
+    <h2>Add New User</h2>
+    <!-- Formulaire pour ajouter un utilisateur -->
+    <form id="addUserForm">
+        <div class="mb-3">
+          <label for="firstname" class="form-label">First Name</label>
+          <input type="text" class="form-control" id="firstname" required placeholder="Enter first name">
+        </div>
+  
+        <div class="mb-3">
+          <label for="lastname" class="form-label">Last Name</label>
+          <input type="text" class="form-control" id="lastname" required placeholder="Enter last name">
+        </div>
+  
+        <div class="mb-3">
+          <label for="age" class="form-label">Age</label>
+          <input type="number" class="form-control" id="age" required placeholder="Enter age">
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="text" class="form-control" id="password" required placeholder="Enter password">
+          </div>
+
+        <div class="mt-2">
+            <a (click)="onSubmit()" class="btn btn-primary">Add User</a>
+          </div>
+      </form>
+    </div>

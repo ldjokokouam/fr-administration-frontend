@@ -1,23 +1,24 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, lastValueFrom  } from 'rxjs';
+import { Router } from '@angular/router';
 
 
 
-export class User {
-  constructor(
-    public id: number,
-    public password: string,
-    public lastname: string,
-    public firstname: string,
-    public age: number
-  ) {}
-}
+// export class User {
+//   constructor(
+//     public id: number,
+//     public password: string,
+//     public lastname: string,
+//     public firstname: string,
+//     public age: number
+//   ) {}
+// }
 
-const users: User[] = [
-  new User(1, 'mdp1', 'Doe', 'John', 23),
-  new User(1, 'mdp2', 'Doe', 'Jane', 32)
-]
+// const users: User[] = [
+//   new User(1, 'mdp1', 'Doe', 'John', 23),
+//   new User(1, 'mdp2', 'Doe', 'Jane', 32)
+// ]
 
 @Component({
   selector: 'app-users-list',
@@ -34,7 +35,8 @@ export class UsersListComponent implements OnInit {
   dataSource: any[] = []; // Tableau des utilisateurs récupérés
 
   constructor(
-    private http: HttpClient
+    private http: HttpClient,
+    private router: Router
 ) {}
 
   ngOnInit() {
@@ -47,4 +49,8 @@ export class UsersListComponent implements OnInit {
     lastValueFrom(request).then(response => this.dataSource = response.body);    
   }
   
+  onAddUser(): void {
+    this.router.navigate(['/addUser']);
+    console.log("Add user clicked!");
+  }
 }

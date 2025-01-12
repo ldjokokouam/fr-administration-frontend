@@ -4,8 +4,14 @@
   <!-- Contenu de la page Users List -->
   <div class="my-4">
     <h2>Users List</h2>
-  </div>
 
+    <!-- Bouton pour ajouter un utilisateur -->
+    <div class="mb-3">
+      <div class="mt-2">
+        <a (click)="onAddUser()" class="btn btn-primary">+ Add User</a>
+      </div>
+    </div>
+  </div>
 
   <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 m-0">
 
