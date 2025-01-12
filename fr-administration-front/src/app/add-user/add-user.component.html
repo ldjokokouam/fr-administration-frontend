@@ -1,31 +1,39 @@
 <app-nav></app-nav>
 
-<div class="container mt-4">
-    <h2>Add New User</h2>
-    <!-- Formulaire pour ajouter un utilisateur -->
-    <form id="addUserForm">
+<div class="container-xl my-4">
+  <div class="card shadow-sm mt-4">
+    <div class="card-header bg-color text-white">
+      <h5 class="mb-0">Ajouter nouveau utilisateur</h5>
+    </div>
+    <div class="card-body">
+
+
+        <!-- Formulaire pour ajouter un utilisateur -->
+      <form id="addUserForm">
         <div class="mb-3">
-          <label for="firstname" class="form-label">First Name</label>
-          <input type="text" class="form-control" id="firstname" required placeholder="Enter first name">
+          <label for="firstname" class="form-label">Prénom</label>
+          <input type="text" class="form-control" id="firstname" required placeholder="Veuillez rentrer un prénom">
         </div>
-  
+
         <div class="mb-3">
-          <label for="lastname" class="form-label">Last Name</label>
-          <input type="text" class="form-control" id="lastname" required placeholder="Enter last name">
+          <label for="lastname" class="form-label">Nom</label>
+          <input type="text" class="form-control" id="lastname" required placeholder="Veuillez rentrer un nom">
         </div>
-  
+
         <div class="mb-3">
           <label for="age" class="form-label">Age</label>
-          <input type="number" class="form-control" id="age" required placeholder="Enter age">
+          <input type="number" class="form-control" id="age" required placeholder="Veuillez rentrer l'age">
         </div>
 
         <div class="mb-3">
-            <label for="password" class="form-label">Password</label>
-            <input type="password" class="form-control" id="password" required placeholder="Enter password">
+            <label for="password" class="form-label">Mot de passe</label>
+            <input type="text" class="form-control" id="password" required placeholder="Veuillez rentrer un mot de passe">
           </div>
 
-        <div class="mt-2">
-            <a (click)="onSubmit()" class="btn btn-primary">Add User</a>
+          <div class="mt-4 text-center">
+            <a (click)="onSubmit()" class="btn custom-color-btn">Valider</a>
           </div>
       </form>
     </div>
+  </div>
+</div>
