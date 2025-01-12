@@ -8,13 +8,9 @@ import { ModifierProfileComponent } from './modifier-profile/modifier-profile.co
 import { ProfileComponent } from './profile/profile.component';
 import { UserProfileComponent } from './user-profile/user-profile.component';
 import { UsersListComponent } from './users-list/users-list.component';
-<<<<<<< HEAD
-=======
-import { AddUserComponent } from './add-user/add-user.component';
 import { DeleteUserComponent } from './delete-user/delete-user.component';
 import { AddAssociationComponent } from './add-association/add-association.component';  
 import { DeleteAssociationComponent } from './delete-association/delete-association.component';
->>>>>>> 0fa64d5 (Ajout de deleteuser, deleteassociation et addassociation)
 
 const routes: Routes = [
   { path: 'users', component: UsersListComponent, canActivate: [authGuard] },
@@ -26,16 +22,11 @@ const routes: Routes = [
   { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },
   { path: 'modifierProfile', component: ModifierProfileComponent },
   { path: 'addUser', component: AddUserComponent },
-<<<<<<< HEAD
-  { path: '', redirectTo:'login', pathMatch:'full'},
   { path: 'profile/:id', component: UserProfileComponent },  // Nouvelle route pour le profil d'un utilisateur
   
-=======
   { path: 'deleteUser', component: DeleteUserComponent },
   { path: 'addAssociation', component: AddAssociationComponent },
-  { path: 'deleteAssociation', component: DeleteAssociationComponent },
-  { path: '', redirectTo:'login', pathMatch:'full'}
->>>>>>> 0fa64d5 (Ajout de deleteuser, deleteassociation et addassociation)
+  { path: 'deleteAssociation', component: DeleteAssociationComponent }
 ];
 
 @NgModule({
