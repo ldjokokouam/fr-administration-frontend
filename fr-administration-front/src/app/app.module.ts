@@ -25,6 +25,7 @@ import { DeleteUserComponent } from './delete-user/delete-user.component';
 import { FooterComponent } from './footer/footer.component';
 import { ModifierAssociationComponent } from './modifier-association/modifier-association.component';
 import { UserProfileComponent } from './user-profile/user-profile.component';
+import { RolesListComponent } from './roles-list/roles-list.component';
 
 
 @NgModule({
@@ -42,7 +43,9 @@ import { UserProfileComponent } from './user-profile/user-profile.component';
     AddAssociationComponent,
     DeleteAssociationComponent,
     FooterComponent,
-    ModifierAssociationComponent
+    ModifierAssociationComponent,
+    ModifierAssociationComponent,
+    RolesListComponent
   ],
   imports: [
     BrowserModule,

@@ -1,0 +1,55 @@
+<app-nav></app-nav>
+
+<div class="container-xl">
+  <!-- Contenu de la page Users List -->
+  <div class="my-4">
+    <h2>Liste des roles</h2>
+
+    <!-- <div class="mb-3">
+      <div class="mt-2">
+        <a (click)="onAddUser()" class="btn btn-primary">+ Add User</a>
+        <a (click)="onDeleteUser()" class="btn btn-danger ms-2">- Delete User</a>
+      </div>
+    </div> -->
+  </div>
+
+  <!-- Tableau des utilisateurs -->
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 m-0">
+
+    <!-- Colonne ID -->
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef> ID </th>
+      <td mat-cell *matCellDef="let user"> {{user.id}} </td>
+    </ng-container>
+
+    <!-- Colonne Lastname -->
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef> Role </th>
+      <td mat-cell *matCellDef="let role"> {{role.name}} </td>
+    </ng-container>
+
+    <!-- Colonne Firstname -->
+    <ng-container matColumnDef="idUser">
+      <th mat-header-cell *matHeaderCellDef> idUser </th>
+      <td mat-cell *matCellDef="let role"> {{role.idUser}} </td>
+    </ng-container>
+
+    <!-- Colonne Age -->
+    <ng-container matColumnDef="idAssociation">
+      <th mat-header-cell *matHeaderCellDef> idAssociation </th>
+      <td mat-cell *matCellDef="let role"> {{role.idAssociation}} </td>
+    </ng-container>
+
+    <!-- Nouvelle colonne supplémentaire -->
+    <ng-container matColumnDef="extraColumn">
+      <th mat-header-cell *matHeaderCellDef> </th>
+      <td mat-cell *matCellDef="let role"> 
+        <i class="fa-solid fa-eye" routerLink="/profile/{{role.id}}"></i>
+      </td>
+    </ng-container>
+
+    <!-- Lignes du tableau -->
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>
