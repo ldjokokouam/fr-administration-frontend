@@ -6,6 +6,7 @@ import { LoginComponent } from './login/login.component';
 import { ModifierProfileComponent } from './modifier-profile/modifier-profile.component';
 import { ProfileComponent } from './profile/profile.component';
 import { UsersListComponent } from './users-list/users-list.component';
+import { AddUserComponent } from './add-user/add-user.component';
 
 const routes: Routes = [
   { path: 'users', component: UsersListComponent, canActivate: [authGuard] },
@@ -16,6 +17,8 @@ const routes: Routes = [
   { path: '', redirectTo:'login', pathMatch:'full'},
   { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },
   { path: 'modifierProfile', component: ModifierProfileComponent },
+  { path: 'addUser', component: AddUserComponent },
+  { path: '', redirectTo:'login', pathMatch:'full'}
 ];
 
 @NgModule({
