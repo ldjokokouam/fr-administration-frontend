@@ -421,8 +421,6 @@ On commence par vérifier que le fichier **users.controller.spec.ts** existe bel
 Il est généré automatiquement avec la création du module Users.
 
 
-### **3. Tester avec des paramètres**
-# A completer Vendredi ! 
 
 ## **Sécurité**
 ### **Authentification**
@@ -586,9 +584,11 @@ Helmet supprime le header **X-Powered-By** , rendant notre application moins exp
 Dans cette partie , nous avons fait le développement de **Rôles** pour l'instant. Nous y reviendrons plus tard, après avoir fini tout le frontend. 
 
 ## Perspectives et réalisation 
-Nous pensions avoir fini le backend, mais nous venons de réaliser que nous avons ommis la partie **TypeORM, Repository et données**.
+- Nous pensions avoir fini le backend, mais nous venons de réaliser que nous avons ommis la partie **TypeORM, Repository et données**.
 Nous avions donc dû créer une base de données **mydatadatabase.db** dans laquelle nous avons stocké les entités users, associations et rôles.
 Par conséquent nous avons dû modifier les services et les controllers ainsi que les points specs de ces trois entités, et refaire des tests avec Postman. 
+
+- Nous nous sommes assuré aussi de hasher le nouveau mot de passe entré par l'utilisateur, lors d'une modification de ses données, en faisant en sorte de garder la même clé salt et la même logique.
 
 # Frontend
 
@@ -966,3 +966,11 @@ est utile si l'ID utilisateur est spécifiquement saisi par l'utilisateur ou sé
 Encore une fois, nous utilisons l'ApiHelperService pour récupérer les données du profil utilisateur qu'on affiche dans le **profile.component.html**
 
 Nous rajoutons aussi la méthode **getUserId()** au **TokenStorageService**
+
+Nous créons aussi le composant **modifier-profile** afin de pouvoir gérer le formulaire de modification des données personnelles de l'utilisateur. 
+
+
+### **Accéder à la fiche d'un utilisateur (information personnelle et la liste des associations dont il est au moins membre).**
+Nous avons commencé par rajouter une colonne dans le tableau de **users**, dans laquelle nous avons mis un icône pour chaque ligne (pour chaque user), si on clique dessus, nous nous retrouvons dirigé vers la page du profile de l'utilsateur en question (l'utilisateur de cette ligne là).
+
+Nous avons ensuite créee un component **user-profile** et la route **{ path: 'profile/:id', component: UserProfileComponent }** dans notre **app-routing.component.ts**. 
