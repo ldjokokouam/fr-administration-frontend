@@ -1,52 +1,57 @@
-// table {
-//     margin: 10%;
-//     width: 75%;
-//   }
-
-/* Ajouter des styles pour le bouton */
-.add-user-btn {
-  font-weight: bold;
-  padding: 10px 20px;
-  display: flex;
-  align-items: center;
-  background-color: #3f51b5; /* Couleur de fond du bouton */
-  color: white; /* Couleur du texte */
-  border-radius: 5px;
-  transition: background-color 0.3s ease;
+/* Appliquer une largeur égale à toutes les colonnes */
+table th,
+table td {
+  width: 20%; /* Réduire un peu la largeur des colonnes */
+  max-width: 20%; /* Ajuster si nécessaire */
+  text-overflow: ellipsis; /* Gestion du dépassement de texte */
+  overflow: hidden;
+  white-space: nowrap; /* Empêche le texte de s'étaler sur plusieurs lignes */
+  padding-left: 10px; /* Réduire le padding à gauche pour se rapprocher du bord */
+  padding-right: 10px; /* Réduire également le padding à droite */
 }
 
-/* Styles pour l'icône du bouton */
-.add-user-btn mat-icon {
-  margin-right: 8px;
-  font-size: 18px;
-}
-
-/* Style pour le bouton au survol */
-.add-user-btn:hover {
-  background-color: #303f9f; /* Couleur de fond au survol */
-}
-
-/* Marge inférieure pour espacer le bouton du contenu suivant */
-.mb-3 {
-  margin-bottom: 16px;
-}
-
-/* Style du tableau */
+/* Style général du tableau */
 table {
   width: 100%;
   border-collapse: collapse;
+  background-color: #7a0000; 
+  border: 2px solid #7a0000; 
+  border-radius: 10px; /* Arrondi des bords du tableau */
+  overflow: hidden; /* Assure que le contenu reste dans le tableau */
+  margin-bottom: 20px; /* Ajout d'une marge en bas pour espacer le tableau */
 }
 
-/* Style de l'entête de table */
+/* Style des cellules d'entête */
 th {
-  background-color: #f1f1f1;
-  padding: 8px;
-  font-weight: bold;
+  background-color: #7a0000;  /* Couleur de fond pour l'en-tête */
+  color: white; /* Texte en blanc */
+  padding: 12px;
+  font-weight: bold; /* Texte en gras */
+  text-align: center; /* Centrer l'entête */
+  border-bottom: 2px solid #7a0000;  /* Ligne de séparation des en-têtes */
 }
 
+/* Style des cellules du tableau */
 td {
-  padding: 8px;
-  text-align: center;
+  background-color: #fbfbfb; /* Couleur de fond pour le corps du tableau */
+  color: black; /* Texte en noir */
+  padding: 12px;
+  text-align: center; /* Centrer le contenu des cellules */
+  border-bottom: 1px solid #725f61; /* Ligne de séparation des cellules */
 }
 
-  
+/* Style pour la dernière ligne (supprime la bordure du bas) */
+tr:last-child td {
+  border-bottom: none;
+}
+
+.custom-color-btn {
+  background-color: #d8320d; /* Remplace #ff5733 par la couleur de ta palette */
+  border-color: #d8320d;    /* Ajoute une bordure de la même couleur */
+  color: white;             /* Ajuste la couleur du texte si nécessaire */
+}
+
+.custom-color-btn:hover {
+  background-color: #f33b12; /* Couleur légèrement plus sombre au survol */
+  border-color: #f33b12;
+}

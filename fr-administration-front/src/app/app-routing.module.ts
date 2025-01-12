@@ -1,12 +1,13 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { AddUserComponent } from './add-user/add-user.component';
 import { AssociationsListComponent } from './associations-list/associations-list.component';
 import { authGuard } from './guards/auth.guard';
 import { LoginComponent } from './login/login.component';
 import { ModifierProfileComponent } from './modifier-profile/modifier-profile.component';
 import { ProfileComponent } from './profile/profile.component';
+import { UserProfileComponent } from './user-profile/user-profile.component';
 import { UsersListComponent } from './users-list/users-list.component';
-import { AddUserComponent } from './add-user/add-user.component';
 
 const routes: Routes = [
   { path: 'users', component: UsersListComponent, canActivate: [authGuard] },
@@ -18,7 +19,9 @@ const routes: Routes = [
   { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },
   { path: 'modifierProfile', component: ModifierProfileComponent },
   { path: 'addUser', component: AddUserComponent },
-  { path: '', redirectTo:'login', pathMatch:'full'}
+  { path: '', redirectTo:'login', pathMatch:'full'},
+  { path: 'profile/:id', component: UserProfileComponent },  // Nouvelle route pour le profil d'un utilisateur
+  
 ];
 
 @NgModule({

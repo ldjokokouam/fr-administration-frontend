@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, lastValueFrom  } from 'rxjs';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { Observable, lastValueFrom } from 'rxjs';
 
 
 
@@ -30,7 +30,8 @@ import { Router } from '@angular/router';
 
 
 export class UsersListComponent implements OnInit {
-  displayedColumns: string[] = ['id', 'lastname', 'firstname', 'age'];
+  displayedColumns: string[] = ['id', 'lastname', 'firstname', 'age', 'extraColumn'];
+
   // dataSource = users;
   dataSource: any[] = []; // Tableau des utilisateurs récupérés
 

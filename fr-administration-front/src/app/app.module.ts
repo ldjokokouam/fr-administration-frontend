@@ -13,12 +13,13 @@ import { UsersListComponent } from './users-list/users-list.component';
 
 import { RouterModule } from '@angular/router';
 import { AssociationsListComponent } from './associations-list/associations-list.component';
+import { ModifierProfileComponent } from './modifier-profile/modifier-profile.component';
 import { NavComponent } from './nav/nav.component';
 import { ProfileComponent } from './profile/profile.component';
-import { ModifierProfileComponent } from './modifier-profile/modifier-profile.component';
 
 import { MatIconModule } from '@angular/material/icon';
 import { AddUserComponent } from './add-user/add-user.component';
+import { UserProfileComponent } from './user-profile/user-profile.component';
 
 
 @NgModule({
@@ -30,7 +31,8 @@ import { AddUserComponent } from './add-user/add-user.component';
     ProfileComponent,
     AssociationsListComponent,
     ModifierProfileComponent,
-    AddUserComponent
+    AddUserComponent,
+    UserProfileComponent
   ],
   imports: [
     BrowserModule,
