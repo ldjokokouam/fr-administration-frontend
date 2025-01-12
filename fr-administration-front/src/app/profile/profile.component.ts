@@ -36,6 +36,7 @@ export class ProfileComponent implements OnInit {
     this.api.get({ endpoint: `/users/${userId}` }).then(
       (response) => {
         this.user = response; // Assigner les données utilisateur reçues
+        console.log(this.user)
       },
       (error) => {
         console.error('Erreur lors de la récupération du profil utilisateur', error);
@@ -47,6 +48,7 @@ export class ProfileComponent implements OnInit {
     this.api.get({ endpoint: `/associations/${userId}/associations`}).then(
       (response) => {
         this.associations = response; // Assigner les associations
+        console.log(this.associations)
       },
       (error) => {
         console.error('Erreur lors de la récupération des associations utilisateur', error);

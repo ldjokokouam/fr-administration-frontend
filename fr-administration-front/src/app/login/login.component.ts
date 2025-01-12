@@ -26,7 +26,6 @@ export class LoginComponent implements OnInit {
     console.log(username, password);
     this.api.post({endpoint: '/auth/login', data: { username, password }}).then(response => {
       this.tokenStorageService.save(response.access_token);
-      console.log("response :", response);
       console.log("response.access_token :", response.access_token);
 
       if (this.tokenStorageService.isLogged()) {
