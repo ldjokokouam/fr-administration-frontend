@@ -26,6 +26,9 @@ import { FooterComponent } from './footer/footer.component';
 import { ModifierAssociationComponent } from './modifier-association/modifier-association.component';
 import { UserProfileComponent } from './user-profile/user-profile.component';
 import { RolesListComponent } from './roles-list/roles-list.component';
+import { AddRoleComponent } from './add-role/add-role.component';
+import { DeleteRoleComponent } from './delete-role/delete-role.component';
+import { ModifierRoleComponent } from './modifier-role/modifier-role.component';
 
 
 @NgModule({
@@ -45,7 +48,10 @@ import { RolesListComponent } from './roles-list/roles-list.component';
     FooterComponent,
     ModifierAssociationComponent,
     ModifierAssociationComponent,
-    RolesListComponent
+    RolesListComponent,
+    AddRoleComponent,
+    DeleteRoleComponent,
+    ModifierRoleComponent
   ],
   imports: [
     BrowserModule,

@@ -13,6 +13,9 @@ import { AddAssociationComponent } from './add-association/add-association.compo
 import { DeleteAssociationComponent } from './delete-association/delete-association.component';
 import { ModifierAssociationComponent } from './modifier-association/modifier-association.component';
 import { RolesListComponent } from './roles-list/roles-list.component';
+import { AddRoleComponent } from './add-role/add-role.component';
+import { DeleteRoleComponent } from './delete-role/delete-role.component';
+import { ModifierRoleComponent } from './modifier-role/modifier-role.component';
 
 const routes: Routes = [
   { path: 'users', component: UsersListComponent, canActivate: [authGuard] },
@@ -30,6 +33,9 @@ const routes: Routes = [
   { path: 'addAssociation', component: AddAssociationComponent },
   { path: 'modifierAssociation', component: ModifierAssociationComponent },
   { path: 'roles', component: RolesListComponent },
+  { path: 'addRole', component: AddRoleComponent },
+  { path: 'deleteRole', component: DeleteRoleComponent },
+  { path: 'modifierRole', component: ModifierRoleComponent },
   { path: 'deleteAssociation', component: DeleteAssociationComponent }
 ];
 

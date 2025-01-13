@@ -1,0 +1,36 @@
+<app-nav></app-nav>
+
+<div class="container-xl my-4 vh-100">
+  <div class="card shadow-sm mt-4">
+    <div class="card-header bg-color text-white">
+      <h5 class="mb-0">Ajouter nouveau role</h5>
+    </div>
+    <div class="card-body">    
+    <!-- Formulaire pour ajouter un role -->
+    <form id="addRoleForm">
+  
+        <div class="mb-3">
+          <label for="name" class="form-label">Name</label>
+          <input type="text" class="form-control" id="name" required placeholder="Enter name"  ngModel name="name">
+        </div>
+
+        <div class="mb-3">
+            <label for="idUser" class="form-label">idUser</label>
+            <input type="number" class="form-control" id="idUser" required min="1" placeholder="Enter idUser"  ngModel name="idUser">
+        </div>
+
+        <div class="mb-3">
+            <label for="idAssociation" class="form-label">idAssociation</label>
+            <input type="number" class="form-control" id="idAssociation" required min="1" placeholder="Enter idAssociation"  ngModel name="idAssociation">
+        </div>
+
+        <div class="mt-4 text-center">
+            <a (click)="onSubmit()" class="btn btn-primary custom-color-btn">Ajouter role</a>
+          </div>
+        </form>
+    </div>
+  </div>
+</div>
+
+
+<app-footer></app-footer>
