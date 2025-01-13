@@ -5,9 +5,12 @@ Projet de numérisation de gestion des associations par les services publics.
 Ce projet utilise le framework **NestJS** pour implémenter une API backend capable de :
 - Gérer des utilisateurs (CRUD).
 - Gérer des associations (CRUD).
+- Gérer des roles
 - Gérer l'authentification ainsi que la sécurité
 
-Quant au frontend de notre application web, il est réalisé sous **Angular** et permet de : s'authentifier / créer, mettre à jour, supprimer, lister et RECHERCHER des utilisateurs et des associations.
+Il existe deux roles, admin et membre. Un admin peut ajouter, modifier et supprimer des user/associations/roles.
+
+Quant au frontend de notre application web, il est réalisé sous **Angular** et permet de : s'authentifier / créer, mettre à jour, supprimer et lister des utilisateurs et des associations.
 
 ## **Structure du projet**
 - **Users Module** : Gère les opérations CRUD sur les utilisateurs.
