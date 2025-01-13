@@ -8,34 +8,38 @@
     <div class="card-body">
 
 
-        <!-- Formulaire pour ajouter un utilisateur -->
-      <form id="addUserForm">
-        <div class="mb-3">
-          <label for="firstname" class="form-label">Prénom</label>
-          <input type="text" class="form-control" id="firstname" required placeholder="Veuillez rentrer un prénom">
-        </div>
+    <!-- Formulaire pour ajouter un utilisateur -->
+    <form id="addUserForm" (ngSubmit)="onSubmit()" #addUserForm="ngForm">
+      <div class="mb-3">
+        <label for="firstname" class="form-label">Prénom</label>
+        <input type="text" class="form-control" id="firstname" required placeholder="Veuillez rentrer un prénom" ngModel name="firstname">
+      </div>
 
-        <div class="mb-3">
-          <label for="lastname" class="form-label">Nom</label>
-          <input type="text" class="form-control" id="lastname" required placeholder="Veuillez rentrer un nom">
-        </div>
+      <div class="mb-3">
+        <label for="lastname" class="form-label">Nom</label>
+        <input type="text" class="form-control" id="lastname" required placeholder="Veuillez rentrer un nom" ngModel name="lastname">
+      </div>
 
-        <div class="mb-3">
-          <label for="age" class="form-label">Age</label>
-          <input type="number" class="form-control" id="age" required placeholder="Veuillez rentrer l'age">
-        </div>
+      <div class="mb-3">
+        <label for="age" class="form-label">Age</label>
+        <input type="number" class="form-control" id="age" required min="18" max="100" placeholder="Veuillez rentrer l'âge" ngModel name="age">
+      </div>
 
-        <div class="mb-3">
-            <label for="password" class="form-label">Mot de passe</label>
-            <input type="text" class="form-control" id="password" required placeholder="Veuillez rentrer un mot de passe">
-          </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Mot de passe</label>
+        <input type="password" class="form-control" id="password" required placeholder="Veuillez rentrer un mot de passe" ngModel name="password">
+      </div>
 
-          <div class="mt-4 text-center">
-            <a (click)="onSubmit()" class="btn custom-color-btn">Valider</a>
-          </div>
-      </form>
+      <div class="mt-4 text-center">
+        <button type="submit" class="btn custom-color-btn" [disabled]="!addUserForm.form.valid">Valider</button>
+      </div>
+    </form>
+
     </div>
   </div>
 </div>
+
+
+
 
 <app-footer></app-footer>

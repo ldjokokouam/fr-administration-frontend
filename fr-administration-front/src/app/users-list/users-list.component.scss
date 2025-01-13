@@ -46,14 +46,18 @@ tr:last-child td {
 }
 
 .custom-color-btn {
-  background-color: #d8320d; /* Remplace #ff5733 par la couleur de ta palette */
-  border-color: #d8320d;    /* Ajoute une bordure de la même couleur */
-  color: white;             /* Ajuste la couleur du texte si nécessaire */
+  background-color: #007bff;
+  /* Remplace #ff5733 par la couleur de ta palette */
+  border-color: #007bff;
+  /* Ajoute une bordure de la même couleur */
+  color: white;
+  /* Ajuste la couleur du texte si nécessaire */
 }
 
 .custom-color-btn:hover {
-  background-color: #f33b12; /* Couleur légèrement plus sombre au survol */
-  border-color: #f33b12;
+  background-color: #004b9a;
+  /* Couleur légèrement plus sombre au survol */
+  border-color: #004b9a;
 }
 
 

@@ -1,3 +1,16 @@
+button {
+  background-color: rgb(197, 1, 1);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+button:hover {
+  background-color: darkred;
+}
+
 /* Appliquer une largeur égale à toutes les colonnes */
 table th,
 table td {
