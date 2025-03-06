@@ -5,8 +5,8 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "build:prod": "ng build --prod",
-    "start:prod": "ng serve --prod"
+    "build:prod": "ng build --configuration production",
+    "start:prod": "ng serve --configuration production"
   },
   "private": true,
   "dependencies": {
